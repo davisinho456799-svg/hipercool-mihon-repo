@@ -1,0 +1,32 @@
+{
+  "name": "Hipercool personalizada",
+  "badgeLabel": "HIPER",
+  "signingKey": "b7451d986acdbaa8354be1876f6410fd9406325d248765dafc3f58726d51c615",
+  "contact": {
+    "website": "https://github.com/davisinho456799-svg/hipercool-mihon"
+  },
+  "extensionList": {
+    "extensions": [
+      {
+        "name": "Hipercool (personalizada)",
+        "packageName": "eu.kanade.tachiyomi.extension.pt.hipercoolcustom",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/davisinho456799-svg/hipercool-mihon-repo/main/apk/tachiyomi-pt.hipercoolcustom-v1.6.13.apk",
+          "jarUrl": "https://raw.githubusercontent.com/davisinho456799-svg/hipercool-mihon-repo/main/jar/tachiyomi-pt.hipercoolcustom-v1.6.13.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106013",
+        "versionName": "1.6.13",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "8732146057193845021",
+            "name": "Hipercool (personalizada)",
+            "language": "pt-BR",
+            "homeUrl": "https://lerhentais.com"
+          }
+        ]
+      }
+    ]
+  }
+}
