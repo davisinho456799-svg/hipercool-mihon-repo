@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Abrir no Mihon · Hipercool</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 40px 20px; background: #f3f7f6; color: #172b29; }
+    main { max-width: 440px; margin: 0 auto; padding: 28px; background: #fff; border: 1px solid #d8e5e1; border-radius: 20px; }
+    h1 { font-size: 24px; margin: 0 0 12px; }
+    p { line-height: 1.55; }
+    .button { display: block; margin-top: 20px; padding: 16px 12px; background: #17684e; color: #fff; text-align: center; border-radius: 12px; text-decoration: none; font-weight: 700; }
+    .secondary { display: block; margin-top: 14px; text-align: center; color: #17684e; }
+    .note { font-size: 14px; color: #4d6560; }
+    .work { word-break: break-all; font-size: 14px; color: #4d6560; }
+    [hidden] { display: none !important; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #101a19; color: #e4efec; }
+      main { background: #172523; border-color: #2a3d3a; }
+      .note, .work { color: #a8bdb8; }
+      .secondary { color: #7fd1b4; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="ok" hidden>
+      <h1>Abrindo no Mihon…</h1>
+      <p class="work" id="work"></p>
+      <a class="button" id="open" href="#">Abrir no Mihon</a>
+      <a class="secondary" id="web" href="#" rel="noopener noreferrer">Abrir no site</a>
+      <p class="note">Se nada acontecer, toque em “Abrir no Mihon”. A extensão Hipercool (personalizada) precisa estar instalada e ativa no Mihon.</p>
+    </section>
+    <section id="bad" hidden>
+      <h1>Link inválido</h1>
+      <p>Este endereço não aponta para uma obra do Hipercool.</p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      function hipercoolUrl(raw) {
+        try {
+          var url = new URL(raw);
+          var host = url.hostname.toLowerCase();
+          var ok = url.protocol === "https:" &&
+            (host === "lerhentais.com" || host.slice(-15) === ".lerhentais.com") &&
+            url.pathname.indexOf("/manga/") === 0;
+          return ok ? url.toString() : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      var target = hipercoolUrl(new URLSearchParams(location.search).get("url") || "");
+      if (!target) {
+        document.getElementById("bad").hidden = false;
+        return;
+      }
+      // Opens the custom extension's own link handler, which asks Mihon to
+      // search only that extension; a single result opens the work directly.
+      var parsed = new URL(target);
+      var app = "intent://" + parsed.host + parsed.pathname + parsed.search +
+        "#Intent;scheme=https;package=eu.kanade.tachiyomi.extension.pt.hipercoolcustom;" +
+        "S.browser_fallback_url=" + encodeURIComponent(target) + ";end";
+      document.getElementById("work").textContent = target;
+      document.getElementById("open").href = app;
+      document.getElementById("web").href = target;
+      document.getElementById("ok").hidden = false;
+      location.href = app;
+    })();
+  </script>
+</body>
+</html>
